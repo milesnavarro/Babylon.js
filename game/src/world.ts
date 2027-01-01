@@ -11,7 +11,7 @@ import {
   Vector3,
   VertexBuffer,
 } from "@babylonjs/core";
-import { instantiateModel, snapToGround, type LoadedModel } from "./assets";
+import { instantiateModel, modelBounds, snapToGround, type LoadedModel } from "./assets";
 import { loadSurface, pbrFromMaps } from "./materials";
 
 export type Interactable = {
@@ -35,6 +35,7 @@ export type World = {
   grassMatrices: Float32Array | null;
   grassCount: number;
   setLodgeLevel: (level: number) => void;
+  lodgeCollider: Mesh;
   update: (time: number, cameraPosition: Vector3, grassEnabled: boolean) => void;
   heightAt: (x: number, z: number) => number;
 };
@@ -247,9 +248,16 @@ export async function buildWorld(scene: Scene, shadows: ShadowGenerator): Promis
     const model = await instantiateModel(scene, spec.file, spec.name, { scale: spec.scale ?? VILLAGE_SCALE });
     place(model, spec.x, spec.z, spec.yaw, heightAt);
     addShadow(model.meshes);
-    const size = new Vector3(4.5, 6, 4.5);
     if (spec.file.startsWith("House") || spec.file === "Inn.glb" || spec.file === "Blacksmith.glb" || spec.file === "Stable.glb" || spec.file === "Sawmill.glb" || spec.file === "Mill.glb") {
-      colliderBox(scene, `${spec.name}Collider`, new Vector3(spec.x, heightAt(spec.x, spec.z) + 3, spec.z), size, cameraBlockers);
+      const bounds = modelBounds(model.meshes);
+      const size = bounds.max.subtract(bounds.min);
+      colliderBox(
+        scene,
+        `${spec.name}Collider`,
+        new Vector3((bounds.min.x + bounds.max.x) / 2, (bounds.min.y + bounds.max.y) / 2, (bounds.min.z + bounds.max.z) / 2),
+        new Vector3(Math.max(2.4, size.x * 0.82), Math.max(3, size.y), Math.max(2.4, size.z * 0.82)),
+        cameraBlockers,
+      );
     }
     if (spec.file === "Mill.glb") {
       millBlades = model.root.getChildTransformNodes().find((node) => node.name.includes("Mill_Blades")) ?? null;
@@ -267,13 +275,28 @@ export async function buildWorld(scene: Scene, shadows: ShadowGenerator): Promis
     addShadow(model.meshes);
     lodgeLevels.push(model);
   }
+  const lodgeCollider = colliderBox(scene, "lodgeCollider", new Vector3(-14, heightAt(-14, 12) + 3, 12), new Vector3(7, 6.5, 7), cameraBlockers);
+  const fitLodgeCollider = (level: number) => {
+    const model = lodgeLevels[level - 1];
+    if (!model) {
+      return;
+    }
+    const bounds = modelBounds(model.meshes);
+    const size = bounds.max.subtract(bounds.min);
+    lodgeCollider.scaling.set(1, 1, 1);
+    lodgeCollider.position.set((bounds.min.x + bounds.max.x) / 2, (bounds.min.y + bounds.max.y) / 2, (bounds.min.z + bounds.max.z) / 2);
+    // The box was created at 7 x 6.5 x 7, so scale it to the active lodge.
+    lodgeCollider.scaling.set(Math.max(2.4, size.x * 0.82) / 7, Math.max(3, size.y) / 6.5, Math.max(2.4, size.z * 0.82) / 7);
+    lodgeCollider.computeWorldMatrix(true);
+    lodgeCollider.refreshBoundingInfo();
+  };
   const setLodgeLevel = (level: number) => {
     lodgeLevels.forEach((model, index) => {
       model.root.setEnabled(index === level - 1);
     });
+    fitLodgeCollider(level);
   };
   setLodgeLevel(1);
-  colliderBox(scene, "lodgeCollider", new Vector3(-14, heightAt(-14, 12) + 3, 12), new Vector3(7, 6.5, 7), cameraBlockers);
 
   const props: Array<{ file: string; name: string; x: number; z: number; yaw: number }> = [
     { file: "Cart.glb", name: "cart", x: 3.5, z: 20, yaw: 0.8 },
@@ -484,6 +507,7 @@ export async function buildWorld(scene: Scene, shadows: ShadowGenerator): Promis
     grassMatrices,
     grassCount,
     setLodgeLevel,
+    lodgeCollider,
     update,
     heightAt,
   };

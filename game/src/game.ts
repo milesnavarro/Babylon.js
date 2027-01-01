@@ -122,6 +122,7 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
   let started = false;
   let dragging = false;
   let quality: Quality = "medium";
+  let jumpQueued = false;
   const keys = new Set<string>();
   const cameraPosition = freeCamera.position.clone();
 
@@ -239,6 +240,7 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     }
     hud.openPanel(panelFor(item));
     hud.setPrompt(null);
+    document.exitPointerLock?.();
   };
 
   const tryUpgrade = () => {
@@ -254,8 +256,21 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     resources.stone -= next.stone;
     resources.lodgeLevel += 1;
     world.setLodgeLevel(resources.lodgeLevel);
+    const lodge = world.lodgeCollider;
+    const dx = player.position.x - lodge.position.x;
+    const dz = player.position.z - lodge.position.z;
+    const halfX = (lodge.getBoundingInfo().boundingBox.extendSizeWorld.x ?? 3.5) + 0.6;
+    const halfZ = (lodge.getBoundingInfo().boundingBox.extendSizeWorld.z ?? 3.5) + 0.6;
+    if (Math.abs(dx) < halfX && Math.abs(dz) < halfZ) {
+      if (halfX - Math.abs(dx) < halfZ - Math.abs(dz)) {
+        player.position.x = lodge.position.x + Math.sign(dx || 1) * halfX;
+      } else {
+        player.position.z = lodge.position.z + Math.sign(dz || 1) * halfZ;
+      }
+    }
     refreshHud();
     hud.openPanel(panelFor(world.interactables.find((item) => item.id === "lodge")!));
+    document.exitPointerLock?.();
   };
 
   const beginPlay = () => {
@@ -275,6 +290,9 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     keys.add(event.code);
     if (event.code === "Space") {
       event.preventDefault();
+      if (!event.repeat) {
+        jumpQueued = true;
+      }
     }
     if (!started) {
       return;
@@ -389,18 +407,21 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     player.velocity.z = wish.z * speed;
     player.velocity.y -= GRAVITY * dt;
 
-    if (!hud.panelOpen && keys.has("Space") && player.grounded) {
+    if (!hud.panelOpen && jumpQueued && player.grounded) {
       player.velocity.y = JUMP_SPEED;
       player.grounded = false;
     }
+    jumpQueued = false;
 
     const beforeY = player.position.y;
     player.collider.moveWithCollisions(player.velocity.scale(dt));
     const climbed = player.position.y - beforeY;
-    if (player.velocity.y <= 0 && Math.abs(climbed) < 0.025) {
+    const ground = world.heightAt(player.position.x, player.position.z);
+    const nearGround = player.position.y <= ground + 1.15;
+    if (player.velocity.y <= 0 && nearGround && Math.abs(climbed) < 0.08) {
       player.grounded = true;
       player.velocity.y = 0;
-    } else if (climbed > 0.001) {
+    } else {
       player.grounded = false;
     }
 
