@@ -330,6 +330,9 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     if (!locked && !dragging) {
       return;
     }
+    if (Math.abs(event.movementX) > 80 || Math.abs(event.movementY) > 80) {
+      return;
+    }
     yaw += event.movementX * 0.0022;
     pitch += event.movementY * 0.0018;
     pitch = Math.max(-0.05, Math.min(0.62, pitch));
