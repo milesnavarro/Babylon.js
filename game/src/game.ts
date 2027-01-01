@@ -66,7 +66,7 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
   scene.imageProcessingConfiguration.exposure = 1.05;
   scene.imageProcessingConfiguration.contrast = 1.12;
 
-  const hdr = new HDRCubeTexture("/assets/hdri/sky_2k.hdr", scene, 256);
+  const hdr = new HDRCubeTexture("/__cursor/assets/hdri/sky_2k.hdr", scene, 256);
   scene.environmentTexture = hdr;
   scene.environmentIntensity = 0.55;
   const skybox = scene.createDefaultSkybox(hdr, true, 800, 0.15);

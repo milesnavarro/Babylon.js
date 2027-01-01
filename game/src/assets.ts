@@ -22,7 +22,7 @@ export async function loadContainer(scene: Scene, file: string): Promise<AssetCo
   if (cached) {
     return cached;
   }
-  const container = await SceneLoader.LoadAssetContainerAsync("/assets/models/", file, scene);
+  const container = await SceneLoader.LoadAssetContainerAsync("/__cursor/assets/models/", file, scene);
   cache.set(file, container);
   return container;
 }

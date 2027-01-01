@@ -14,6 +14,8 @@ npm start
 
 Then open `http://127.0.0.1:5173`.
 
+The models, textures, and sky are served from `public/__cursor/assets`. That folder is kept out of git because of its size, and a published build serves the same files at `/__cursor/assets/`.
+
 ## Controls
 
 - `WASD` move

@@ -22,7 +22,7 @@ function loadTexture(scene: Scene, path: string, gamma = true): Texture {
 }
 
 export function loadSurface(scene: Scene, folder: string, withAo = true): SurfaceMaps {
-  const root = `/assets/textures/${folder}`;
+  const root = `/__cursor/assets/textures/${folder}`;
   return {
     diff: loadTexture(scene, `${root}/diff.jpg`, true),
     nor: loadTexture(scene, `${root}/nor_gl.jpg`, false),
@@ -67,7 +67,7 @@ export function pbrFromMaps(
 
 export function loadSky(scene: Scene): CubeTexture {
   const hdr = new CubeTexture(
-    "/assets/hdri/sky_2k.hdr",
+    "/__cursor/assets/hdri/sky_2k.hdr",
     scene,
     undefined,
     undefined,
