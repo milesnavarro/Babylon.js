@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1280" width="1800" height="1280" role="img" aria-labelledby="mapTitle mapDesc">
+  <title id="mapTitle">Sunhold Keep seasonal world map — six continents</title>
+  <desc id="mapDesc">Original top-down fantasy map of Hrimholt, Kaelthorn, Eldermere, Nerathis, Solvane, and Varkuun, with labeled snow, mountain, ocean, and desert barriers and three castle sites on each continent.</desc>
+
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16384a"/>
+      <stop offset="1" stop-color="#0e2433"/>
+    </linearGradient>
+    <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3e6c4"/>
+      <stop offset="1" stop-color="#e4d2a4"/>
+    </linearGradient>
+    <pattern id="snowHatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10 L10 0" stroke="#d9e7f2" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="desertDots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.1" fill="#c4923a"/>
+      <circle cx="9" cy="9" r="0.9" fill="#a87428"/>
+    </pattern>
+    <filter id="landShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#061018" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1800" height="1280" fill="url(#ocean)"/>
+  <rect x="18" y="18" width="1764" height="1244" fill="none" stroke="#c9b27a" stroke-width="3"/>
+  <rect x="26" y="26" width="1748" height="1228" fill="none" stroke="#8a7340" stroke-width="1"/>
+
+  <rect x="48" y="42" width="520" height="86" rx="4" fill="url(#parchment)" stroke="#6d5428" stroke-width="1.5"/>
+  <text x="68" y="78" font-family="Palatino, 'Palatino Linotype', Georgia, serif" font-size="28" fill="#3a2710">Sunhold Keep</text>
+  <text x="68" y="106" font-family="Palatino, 'Palatino Linotype', Georgia, serif" font-size="16" fill="#5a4320">Seasonal world — six continents, eighteen seats</text>
+
+  <g transform="translate(1688,92)">
+    <circle r="34" fill="#f3e6c4" stroke="#6d5428" stroke-width="1.5"/>
+    <polygon points="0,-26 6,0 0,8 -6,0" fill="#7a2a1c"/>
+    <polygon points="0,26 6,0 0,-8 -6,0" fill="#3a2710"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f3e6c4">N</text>
+  </g>
+
+  <!-- Barrier channels sit in the gaps between continents -->
+  <ellipse cx="1248" cy="168" rx="70" ry="34" fill="#1d4d68"/>
+  <text x="1248" y="164" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#d7eef8">Frostwake Sea</text>
+  <text x="1248" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#9fd0e4">ocean</text>
+
+  <ellipse cx="1288" cy="500" rx="78" ry="36" fill="#1d4d68"/>
+  <text x="1288" y="496" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#d7eef8">Glassmere Sea</text>
+  <text x="1288" y="512" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#9fd0e4">ocean</text>
+
+  <ellipse cx="1168" cy="708" rx="64" ry="30" fill="#1d4d68"/>
+  <text x="1168" y="704" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#d7eef8">Ember Strait</text>
+  <text x="1168" y="720" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#9fd0e4">ocean</text>
+
+  <ellipse cx="1510" cy="618" rx="72" ry="30" fill="#1d4d68"/>
+  <text x="1510" y="614" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#d7eef8">Saltroad Sea</text>
+  <text x="1510" y="630" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#9fd0e4">ocean</text>
+
+  <ellipse cx="900" cy="318" rx="132" ry="28" fill="#e8f1f8"/>
+  <ellipse cx="900" cy="318" rx="132" ry="28" fill="url(#snowHatch)" opacity="0.55"/>
+  <text x="900" y="314" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#2a4258">White March</text>
+  <text x="900" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#3d5a72">snowfields</text>
+
+  <g fill="#8d8680" stroke="#4a453f" stroke-width="1">
+    <polygon points="548,148 568,108 588,148"/>
+    <polygon points="572,156 596,104 620,156"/>
+    <polygon points="600,150 622,112 644,150"/>
+  </g>
+  <rect x="528" y="162" width="136" height="36" rx="3" fill="#16384a" opacity="0.72"/>
+  <text x="596" y="178" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f0e2c0">Ironspine Range</text>
+  <text x="596" y="194" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#d8c89a">mountains</text>
+
+  <g fill="#8d8680" stroke="#4a453f" stroke-width="1">
+    <polygon points="500,400 520,358 540,400"/>
+    <polygon points="524,408 548,354 572,408"/>
+    <polygon points="552,402 574,362 596,402"/>
+  </g>
+  <rect x="492" y="414" width="112" height="36" rx="3" fill="#16384a" opacity="0.72"/>
+  <text x="548" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f0e2c0">Greywall</text>
+  <text x="548" y="446" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#d8c89a">mountains</text>
+
+  <ellipse cx="292" cy="628" rx="118" ry="28" fill="#d8b15a"/>
+  <ellipse cx="292" cy="628" rx="118" ry="28" fill="url(#desertDots)" opacity="0.7"/>
+  <text x="292" y="624" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#4a3010">Glassdunes</text>
+  <text x="292" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6a4818">desert</text>
+
+  <ellipse cx="530" cy="728" rx="100" ry="26" fill="#d8b15a"/>
+  <ellipse cx="530" cy="728" rx="100" ry="26" fill="url(#desertDots)" opacity="0.7"/>
+  <text x="530" y="724" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#4a3010">Sunscar Waste</text>
+  <text x="530" y="740" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#6a4818">desert</text>
+
+  <g fill="#7a6a62" stroke="#3d322c" stroke-width="1">
+    <polygon points="820,930 844,882 868,930"/>
+    <polygon points="850,938 876,876 902,938"/>
+    <polygon points="884,932 908,886 932,932"/>
+  </g>
+  <rect x="800" y="944" width="132" height="36" rx="3" fill="#16384a" opacity="0.72"/>
+  <text x="866" y="960" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#f0e2c0">Cinderwall</text>
+  <text x="866" y="976" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#d8c89a">mountains</text>
+
+  <g filter="url(#landShadow)">
+    <path d="M660 70 C780 40, 980 38, 1120 78 C1174 96, 1194 148, 1168 188 C1136 230, 1060 252, 960 260 C850 268, 740 254, 678 220 C630 194, 614 146, 632 108 C642 88, 650 78, 660 70 Z"
+          fill="#d5e4ee" stroke="#6f8ea3" stroke-width="2"/>
+    <path d="M78 214 C150 156, 292 148, 414 190 C476 214, 500 278, 486 348 C472 420, 434 496, 360 528 C282 560, 172 544, 112 488 C62 440, 50 348, 60 280 C66 248, 70 228, 78 214 Z"
+          fill="#b7c0a4" stroke="#5d684c" stroke-width="2"/>
+    <path d="M1340 176 C1420 140, 1568 144, 1660 204 C1712 238, 1722 316, 1696 384 C1670 452, 1600 508, 1512 516 C1428 524, 1354 484, 1326 420 C1300 364, 1302 288, 1322 234 C1330 210, 1334 190, 1340 176 Z"
+          fill="#8fbfb4" stroke="#3d6d64" stroke-width="2"/>
+    <ellipse cx="1684" cy="248" rx="24" ry="16" fill="#8fbfb4" stroke="#3d6d64" stroke-width="1.5"/>
+    <ellipse cx="1704" cy="424" rx="20" ry="13" fill="#8fbfb4" stroke="#3d6d64" stroke-width="1.5"/>
+    <path d="M620 372 C720 340, 900 336, 1048 372 C1130 392, 1168 450, 1154 518 C1140 588, 1080 650, 990 676 C888 706, 752 700, 662 660 C586 626, 558 552, 568 480 C576 430, 592 390, 620 372 Z"
+          fill="#8faf62" stroke="#4d6a32" stroke-width="2"/>
+    <path d="M70 700 C148 654, 292 644, 414 680 C496 706, 540 772, 526 854 C512 942, 452 1034, 350 1070 C248 1106, 136 1076, 86 1000 C46 938, 40 836, 54 764 C60 730, 64 712, 70 700 Z"
+          fill="#d2b06a" stroke="#8a6730" stroke-width="2"/>
+    <path d="M1260 700 C1346 654, 1504 650, 1624 710 C1692 744, 1716 828, 1692 910 C1668 996, 1588 1074, 1476 1096 C1364 1118, 1256 1074, 1212 992 C1176 924, 1182 820, 1214 758 C1228 730, 1242 712, 1260 700 Z"
+          fill="#a56b58" stroke="#6a3d32" stroke-width="2"/>
+  </g>
+
+  <g font-family="Palatino, 'Palatino Linotype', Georgia, serif" fill="#2a1c0c">
+    <text x="900" y="148" text-anchor="middle" font-size="26">Hrimholt</text>
+    <text x="900" y="170" text-anchor="middle" font-size="13" fill="#3d5364">frost coasts and pine tundra</text>
+
+    <text x="268" y="292" text-anchor="middle" font-size="26">Kaelthorn</text>
+    <text x="268" y="314" text-anchor="middle" font-size="13" fill="#3d4630">iron highlands</text>
+
+    <text x="1510" y="292" text-anchor="middle" font-size="26">Nerathis</text>
+    <text x="1510" y="314" text-anchor="middle" font-size="13" fill="#234840">harbor islands</text>
+
+    <text x="860" y="488" text-anchor="middle" font-size="26">Eldermere</text>
+    <text x="860" y="510" text-anchor="middle" font-size="13" fill="#2f441c">riverlands and oak meadows</text>
+
+    <text x="278" y="820" text-anchor="middle" font-size="26">Solvane</text>
+    <text x="278" y="842" text-anchor="middle" font-size="13" fill="#5a4018">mesas, salt pans, oasis wells</text>
+
+    <text x="1456" y="850" text-anchor="middle" font-size="26">Varkuun</text>
+    <text x="1456" y="872" text-anchor="middle" font-size="13" fill="#4a241c">ash plains and obsidian ridges</text>
+  </g>
+
+  <g font-family="Georgia, serif" font-size="13" fill="#2a140c">
+    <g transform="translate(760,196)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Whitecairn</text>
+    </g>
+    <g transform="translate(1036,196)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Sealrook</text>
+    </g>
+    <g transform="translate(900,228)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Frostgate</text>
+    </g>
+
+    <g transform="translate(150,268)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Ironhearth</text>
+    </g>
+    <g transform="translate(286,392)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Greybarrow</text>
+    </g>
+    <g transform="translate(150,456)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Pinewatch</text>
+    </g>
+
+    <g transform="translate(700,548)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Sunhold</text>
+    </g>
+    <g transform="translate(850,578)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Rivercrown</text>
+    </g>
+    <g transform="translate(1000,548)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Oakmere</text>
+    </g>
+
+    <g transform="translate(1376,352)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Tidehelm</text>
+    </g>
+    <g transform="translate(1548,392)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Gullspire</text>
+    </g>
+    <g transform="translate(1428,456)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Lanternquay</text>
+    </g>
+
+    <g transform="translate(140,760)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Dunecrown</text>
+    </g>
+    <g transform="translate(286,910)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Saltwell</text>
+    </g>
+    <g transform="translate(380,990)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Amberglass</text>
+    </g>
+
+    <g transform="translate(1296,780)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Cinderthrone</text>
+    </g>
+    <g transform="translate(1360,950)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Obsidian Gate</text>
+    </g>
+    <g transform="translate(1540,970)">
+      <rect x="-7" y="-16" width="14" height="16" fill="#5a1e12"/>
+      <polygon points="-9,-16 0,-26 9,-16" fill="#7a2a1c"/>
+      <rect x="-2" y="-8" width="4" height="8" fill="#f3e6c4"/>
+      <text x="14" y="-4">Emberrook</text>
+    </g>
+  </g>
+
+  <g transform="translate(48,1148)">
+    <rect width="700" height="92" rx="4" fill="url(#parchment)" stroke="#6d5428" stroke-width="1.5"/>
+    <text x="16" y="24" font-family="Georgia, serif" font-size="14" fill="#3a2710">Barriers and seats</text>
+    <rect x="16" y="38" width="18" height="12" fill="#e8f1f8" stroke="#6f8ea3"/>
+    <text x="40" y="49" font-family="Georgia, serif" font-size="12" fill="#3a2710">snowfields</text>
+    <polygon points="130,50 139,36 148,50" fill="#8d8680" stroke="#4a453f"/>
+    <text x="154" y="49" font-family="Georgia, serif" font-size="12" fill="#3a2710">mountains</text>
+    <rect x="236" y="38" width="18" height="12" fill="#1d4d68"/>
+    <text x="260" y="49" font-family="Georgia, serif" font-size="12" fill="#3a2710">ocean</text>
+    <rect x="318" y="38" width="18" height="12" fill="#d8b15a"/>
+    <text x="342" y="49" font-family="Georgia, serif" font-size="12" fill="#3a2710">desert</text>
+    <rect x="400" y="36" width="10" height="12" fill="#5a1e12"/>
+    <polygon points="398,36 405,28 412,36" fill="#7a2a1c"/>
+    <text x="418" y="49" font-family="Georgia, serif" font-size="12" fill="#3a2710">castle site</text>
+    <text x="16" y="74" font-family="Georgia, serif" font-size="12" fill="#5a4320">Each continent holds three seats. Cross-barrier war opens after a continent is unified.</text>
+  </g>
+
+  <text x="1748" y="1236" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#c9b27a">Original fantasy geography — not a tracing of Earth</text>
+</svg>
