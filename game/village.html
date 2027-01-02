@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunhold Keep</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud">
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-kicker">Village Prototype</span>
+          <strong>Sunhold Keep</strong>
+        </div>
+        <div class="resources">
+          <div class="chip wood">
+            <span class="chip-icon">W</span>
+            <div>
+              <small>Wood</small>
+              <b id="wood-count">0</b>
+            </div>
+          </div>
+          <div class="chip stone">
+            <span class="chip-icon">S</span>
+            <div>
+              <small>Stone</small>
+              <b id="stone-count">0</b>
+            </div>
+          </div>
+          <div class="chip level">
+            <span class="chip-icon">L</span>
+            <div>
+              <small>Timber Lodge</small>
+              <b id="lodge-level">1</b>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="prompt" class="prompt hidden">Press <kbd>E</kbd> to interact</div>
+
+      <aside id="panel" class="panel hidden">
+        <button id="panel-close" class="panel-close" type="button" aria-label="Close">×</button>
+        <p class="panel-kicker" id="panel-kicker">Building</p>
+        <h2 id="panel-title">Timber Lodge</h2>
+        <p id="panel-body"></p>
+        <p id="panel-cost" class="panel-cost"></p>
+        <button id="upgrade-btn" class="upgrade-btn" type="button">Upgrade</button>
+      </aside>
+
+      <div class="quality">
+        <button type="button" data-quality="low">Low</button>
+        <button type="button" data-quality="medium" class="active">Medium</button>
+        <button type="button" data-quality="high">High</button>
+        <span id="perf">-- FPS</span>
+      </div>
+
+      <footer class="guide">
+        <span><kbd>WASD</kbd> Move</span>
+        <span><kbd>Shift</kbd> Run</span>
+        <span><kbd>Mouse</kbd> Look</span>
+        <span><kbd>Wheel</kbd> Zoom</span>
+        <span><kbd>Space</kbd> Jump</span>
+        <span><kbd>E</kbd> Interact</span>
+        <span><kbd>Esc</kbd> Close / Unlock</span>
+      </footer>
+    </div>
+
+    <div id="loading">Raising the village…</div>
+
+    <div id="title-screen">
+      <div class="title-card">
+        <p class="brand-kicker">A living medieval village</p>
+        <h1>Sunhold Keep</h1>
+        <p>
+          Walk the gate road, gather timber and stone, and raise the Timber Lodge.
+          Explore the keep, market, forge, barracks, and turning windmill.
+        </p>
+        <button id="start-btn" type="button">Enter the Village</button>
+        <p class="title-hint">Click to look around. WASD to walk, Shift to run, Space to jump, E near a building.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/village.ts"></script>
+  </body>
+</html>

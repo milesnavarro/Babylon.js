@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sunhold Keep · Eldermere</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="game-canvas" tabindex="0" aria-label="Eldermere wilderness"></canvas>
+    <div id="hud">
+      <header>
+        <svg viewBox="0 0 52 52" width="48" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M26 2 48 15 48 37 26 50 4 37 4 15Z M9 33 21 20 27 27 33 22 44 34M13 37H39M20 41H32" />
+          <circle cx="30" cy="15" r="4" fill="currentColor" />
+        </svg>
+        <div><small>ELDERMERE</small><strong id="where">Sun meadows</strong></div>
+      </header>
+      <div id="bearing"></div>
+      <button id="mapButton" title="Atlas (M)"><canvas id="mini" width="288" height="288"></canvas></button>
+      <div id="stash"></div>
+      <div id="hint"></div>
+      <footer>
+        <span><b>WASD</b> Move</span><span><b>Shift</b> Run</span><span><b>Space</b> Jump</span
+        ><button id="atlasButton"><b>M</b> Map</button><button id="config"><b>O</b> Options</button>
+      </footer>
+    </div>
+    <dialog id="atlas">
+      <canvas id="chart"></canvas>
+      <section>
+        <h2>Eldermere</h2>
+        <p id="coords"></p>
+        <p>Drag to pan · Scroll to zoom · Click to mark</p>
+        <button id="clear">Clear waypoint</button> <button data-close>Close ×</button>
+      </section>
+    </dialog>
+    <dialog id="options"></dialog>
+    <dialog id="inspect"></dialog>
+    <dialog id="bench"></dialog>
+    <pre id="stats" hidden></pre>
+    <div id="loading">Entering Eldermere…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
