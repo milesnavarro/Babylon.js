@@ -15,7 +15,7 @@ export class Player {
   public readonly collider: Mesh;
   public readonly root: TransformNode;
   public velocity = new Vector3(0, 0, 0);
-  public grounded = false;
+  public grounded = true;
   public facing = Math.PI;
   public ready = false;
 

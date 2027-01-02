@@ -117,14 +117,17 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
 
   const resources: Resources = { wood: 36, stone: 28, lodgeLevel: 1 };
   let yaw = 0;
-  let pitch = 0.14;
-  let distance = 5.1;
+  let pitch = 0.18;
+  let distance = 6.6;
+  const STAND_HEIGHT = 0.95;
   let started = false;
   let dragging = false;
   let quality: Quality = "medium";
   let jumpQueued = false;
+  let moveYaw = 0;
+  let wasMoving = false;
+  let pointerOverCanvas = false;
   const keys = new Set<string>();
-  const cameraPosition = freeCamera.position.clone();
 
   const refreshHud = () => {
     hud.setResources({
@@ -322,30 +325,38 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
   window.addEventListener("mouseup", () => {
     dragging = false;
   });
+  canvas.addEventListener("pointerenter", () => {
+    pointerOverCanvas = true;
+  });
+  canvas.addEventListener("pointerleave", () => {
+    pointerOverCanvas = false;
+  });
   window.addEventListener("mousemove", (event) => {
     if (!started || hud.panelOpen) {
       return;
     }
     const locked = document.pointerLockElement === canvas;
-    if (!locked && !dragging) {
+    if (!locked && !dragging && !pointerOverCanvas) {
       return;
     }
-    if (Math.abs(event.movementX) > 80 || Math.abs(event.movementY) > 80) {
+    if (!locked && event.target instanceof Element && event.target.closest("#hud")) {
       return;
     }
-    yaw += event.movementX * 0.0022;
-    pitch += event.movementY * 0.0018;
-    pitch = Math.max(-0.05, Math.min(0.62, pitch));
+    const dx = Math.max(-48, Math.min(48, event.movementX));
+    const dy = Math.max(-48, Math.min(48, event.movementY));
+    yaw += dx * 0.0034;
+    pitch += dy * 0.0026;
+    pitch = Math.max(-0.35, Math.min(0.85, pitch));
   });
   canvas.addEventListener("wheel", (event) => {
-    distance = Math.max(4.6, Math.min(11.5, distance + event.deltaY * 0.01));
+    distance = Math.max(3.8, Math.min(12.5, distance + event.deltaY * 0.012));
   }, { passive: true });
 
-  const updateCamera = (dt: number) => {
+  const updateCamera = () => {
     const target = player.position.add(new Vector3(0, LOOK_HEIGHT, 0));
     const offset = new Vector3(
       Math.sin(yaw) * Math.cos(pitch) * distance,
-      Math.sin(pitch) * distance + 0.55,
+      Math.sin(pitch) * distance + 0.35,
       Math.cos(yaw) * Math.cos(pitch) * distance,
     );
     const desired = target.add(offset);
@@ -369,13 +380,11 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     });
     let goal = desired;
     if (hit?.hit && hit.distance > 0.35) {
-      const safe = Math.max(1.6, hit.distance - 0.45);
+      const safe = Math.max(1.4, hit.distance - 0.35);
       goal = target.add(direction.scale(safe));
     }
-    goal.y = Math.max(goal.y, world.heightAt(goal.x, goal.z) + 0.7);
-    const blend = 1 - Math.exp(-dt * 8);
-    cameraPosition.copyFrom(Vector3.Lerp(cameraPosition, goal, blend));
-    freeCamera.position.copyFrom(cameraPosition);
+    goal.y = Math.max(goal.y, world.heightAt(goal.x, goal.z) + 1.15);
+    freeCamera.position.copyFrom(goal);
     freeCamera.setTarget(target);
   };
 
@@ -386,7 +395,7 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
 
     if (!started) {
       yaw += dt * 0.05;
-      updateCamera(dt);
+      updateCamera();
       player.syncVisual(dt, false, false);
       hud.setPerf(engine.getFps(), quality);
       return;
@@ -396,9 +405,13 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     const inputZ = (keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 1 : 0);
     const moving = !hud.panelOpen && (inputX !== 0 || inputZ !== 0);
     const running = moving && (keys.has("ShiftLeft") || keys.has("ShiftRight"));
+    if (moving && !wasMoving) {
+      moveYaw = yaw;
+    }
+    wasMoving = moving;
 
-    const forward = new Vector3(Math.sin(yaw + Math.PI), 0, Math.cos(yaw + Math.PI));
-    const right = new Vector3(Math.sin(yaw + Math.PI / 2), 0, Math.cos(yaw + Math.PI / 2));
+    const forward = new Vector3(Math.sin(moveYaw + Math.PI), 0, Math.cos(moveYaw + Math.PI));
+    const right = new Vector3(-Math.cos(moveYaw), 0, Math.sin(moveYaw));
     const wish = forward.scale(inputZ).add(right.scale(inputX));
     if (wish.lengthSquared() > 0) {
       wish.normalize();
@@ -416,14 +429,16 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     }
     jumpQueued = false;
 
-    const beforeY = player.position.y;
     player.collider.moveWithCollisions(player.velocity.scale(dt));
-    const climbed = player.position.y - beforeY;
-    const ground = world.heightAt(player.position.x, player.position.z);
-    const nearGround = player.position.y <= ground + 1.15;
-    if (player.velocity.y <= 0 && nearGround && Math.abs(climbed) < 0.08) {
-      player.grounded = true;
+    const floor = world.heightAt(player.position.x, player.position.z) + STAND_HEIGHT;
+    if (player.velocity.y <= 0 && player.position.y <= floor + 0.12) {
+      player.position.y = floor;
       player.velocity.y = 0;
+      player.grounded = true;
+    } else if (player.position.y < floor) {
+      player.position.y = floor;
+      player.velocity.y = 0;
+      player.grounded = true;
     } else {
       player.grounded = false;
     }
@@ -434,7 +449,7 @@ export async function startGame(canvas: HTMLCanvasElement): Promise<void> {
     }
 
     player.syncVisual(dt, moving, running);
-    updateCamera(dt);
+    updateCamera();
     hud.setPerf(engine.getFps(), quality);
 
     if (!hud.panelOpen) {

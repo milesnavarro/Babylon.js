@@ -131,8 +131,9 @@ export async function buildWorld(scene: Scene, shadows: ShadowGenerator): Promis
     for (let i = 0; i < positions.length; i += 3) {
       positions[i + 1] = terrainHeight(positions[i], positions[i + 2]);
     }
-    ground.updateVerticesData(VertexBuffer.PositionKind, positions);
+    ground.updateVerticesData(VertexBuffer.PositionKind, positions, true);
     ground.createNormals(true);
+    ground.refreshBoundingInfo();
   }
   ground.material = grassMat;
   ground.receiveShadows = true;
